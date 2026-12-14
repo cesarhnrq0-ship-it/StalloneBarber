@@ -152,7 +152,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<div class="prev">Prévia feita para a Stallone Barber · serviços e preços de exemplo, ajustamos com os seus</div>
+<div class="prev">Prévia feita para a Stallone Barber</div>
 <header class="nav" id="nav">
  <div class="wrap">
   <a href="#" class="brand"><div class="mark">S</div><div><b>Stallone Barber</b><small>Vila Constança · SP</small></div></a>
@@ -173,7 +173,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
   <div class="hstats">
    <div><b>5,0</b><span>Nota no Google</span></div>
-   <div><b>6 dias</b><span>Por semana</span></div>
+   <div><b>14</b><span>Serviços</span></div>
    <div><b>1 min</b><span>Pra agendar</span></div>
   </div>
  </div>
@@ -192,7 +192,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    </div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="note">Serviços e preços de exemplo nesta prévia.</p>
+  <p class="note">Riscos no cabelo e penteado já inclusos no preço do corte. Platinado tem valor a combinar, de acordo com o tamanho do cabelo.</p>
  </div>
 </section>
 
@@ -297,7 +297,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 {
 const WA='5511987297051';
 const ADDR='Stallone Barber, Av. Luís Stamatis, 168 - Vila Constança, São Paulo - SP';
-const S=[['Corte','corte',40,40,'',0],['Corte + barba','corte',65,60,'Mais pedido',1],['Barba','corte',30,30,'',0],['Pezinho','corte',15,15,'',0],['Sobrancelha','corte',15,15,'',0],['Corte infantil','corte',35,30,'',0],['Platinado','quimica',120,120,'Destaque',1],['Luzes','quimica',80,90,'',0],['Pigmentação','quimica',25,20,'',0]];
+const S=[['Corte','corte',50,40,'',0,1],['Cabelo e barba','corte',95,60,'Mais pedido',1,0],['Barba','corte',50,30,'',0,0],['Sobrancelha','corte',20,15,'',0,0],['Pezinho','corte',20,15,'',0,0],['Penteado','corte',15,15,'',0,1],['Risquinho (cabelo)','corte',10,10,'',0,0],['Risquinho (sobrancelha)','corte',10,10,'',0,0],['Hidratação','quimica',30,20,'',0,0],['Luzes','quimica',70,90,'',0,1],['Progressiva','quimica',100,90,'',0,0],['Relaxamento','quimica',40,30,'',0,0],['Pigmentação','quimica',40,20,'',0,0],['Platinado','quimica',null,120,'Destaque',1,0]];
+const preco=s=>s[2]===null?'A combinar':(s[6]?'a partir de ':'')+'R$ '+s[2];
 const B=[{id:'si',n:'Silvano',d:'Lidera a equipe da Stallone e é citado pelos clientes pelo atendimento.'},{id:'pa',n:'Pablo',d:'Elogiado por fazer o corte exatamente do jeito que o cliente pede.'}];
 const HRS={0:null,1:[10,20],2:[10,20],3:[10,20],4:[10,20],5:[10,20],6:[10,20]};
 const WDN=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
@@ -309,7 +310,7 @@ const dur=m=>m>=60?(m%60?Math.floor(m/60)+'h'+pad(m%60):m/60+'h'):m+' min';
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const st={sv:null,bar:null,day:null,t:null};
 const clock='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-$('#grid').innerHTML=S.map((s,i)=>`<div class="sv rev${s[5]?' feat':''}" data-c="${s[1]}">${s[4]?`<span class="badge">${s[4]}</span>`:''}<h3>${s[0]}</h3><div class="meta">${clock}${dur(s[3])}</div><div class="row"><div class="price"><small>R$</small>${s[2]}</div><button type="button" class="pick" data-pick="${i}">Agendar →</button></div></div>`).join('');
+$('#grid').innerHTML=S.map((s,i)=>`<div class="sv rev${s[5]?' feat':''}" data-c="${s[1]}">${s[4]?`<span class="badge">${s[4]}</span>`:''}<h3>${s[0]}</h3><div class="meta">${clock}${dur(s[3])}</div><div class="row"><div class="price">${s[2]===null?'<small>a combinar</small>':(s[6]?'<small>a partir de</small><br>':'')+'<small>R$</small>'+s[2]}</div><button type="button" class="pick" data-pick="${i}">Agendar →</button></div></div>`).join('');
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;document.querySelectorAll('.sv').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f))});
 $('#team').innerHTML=B.map(b=>`<div class="bar rev"><div class="av">${b.n[0]}</div><div><h3>${b.n}</h3><p>${b.d}</p><a href="#agendar" data-pbar="${b.id}">Agendar com o ${b.n} →</a></div></div>`).join('');
 const today=new Date().getDay();
@@ -322,7 +323,7 @@ const days=[];{const n=new Date();for(let i=0;i<14;i++)days.push(new Date(n.getF
 function taken(bar,day){const out=[];const seed=(day.split('-').reduce((a,b)=>a+ +b,0)+bar.charCodeAt(0))%5;[[11,60],[13,30],[15,60],[17,30],[12,30],[18,45]].forEach(([h,m],i)=>{if((i+seed)%3===0)out.push([h*60,h*60+m])});return out}
 function slots(){if(st.sv===null||!st.bar||!st.day)return null;const d=new Date(st.day+'T12:00'),h=HRS[d.getDay()];if(!h)return[];const len=S[st.sv][3],bz=taken(st.bar,st.day),n=new Date(),isT=st.day===ymd(n),nm=n.getHours()*60+n.getMinutes(),r=[];for(let m=h[0]*60;m+len<=h[1]*60;m+=30)r.push([pad(Math.floor(m/60))+':'+pad(m%60),!bz.some(([a,b])=>m<b&&m+len>a)&&!(isT&&m<nm+30)]);return r}
 function render(){
- $('#pSvc').innerHTML=S.map((s,i)=>`<button type="button" class="chip" data-sv="${i}" aria-pressed="${st.sv===i}">${s[0]} · R$${s[2]}</button>`).join('');
+ $('#pSvc').innerHTML=S.map((s,i)=>`<button type="button" class="chip" data-sv="${i}" aria-pressed="${st.sv===i}">${s[0]} · ${s[2]===null?'a combinar':'R$'+s[2]}</button>`).join('');
  $('#pBar').innerHTML=B.map(b=>`<button type="button" class="chip" data-bar="${b.id}" aria-pressed="${st.bar===b.id}">${b.n}</button>`).join('');
  $('#pDay').innerHTML=days.map(d=>{const k=ymd(d),o=!!HRS[d.getDay()];return `<button type="button" class="day" data-day="${k}" aria-pressed="${st.day===k}" ${o?'':'disabled'}>${WD[d.getDay()]}<b>${d.getDate()}</b></button>`}).join('');
  const sl=slots();
@@ -331,7 +332,7 @@ function render(){
 function summary(){
  const b=B.find(x=>x.id===st.bar),d=st.day?new Date(st.day+'T12:00'):null;
  const rows=[['Serviço',st.sv!==null?S[st.sv][0]:'—'],['Barbeiro',b?b.n:'—'],['Dia',d?WDN[d.getDay()]+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1):'—'],['Horário',st.t||'—']];
- $('#sum').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')+`<dt>Total</dt><dd class="tot">${st.sv!==null?'R$ '+S[st.sv][2]:'—'}</dd>`;
+ $('#sum').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')+`<dt>Total</dt><dd class="tot">${st.sv!==null?preco(S[st.sv]):'—'}</dd>`;
  const nm=$('#nm').value.trim(),tl=$('#tl').value.replace(/\D/g,''),ok=st.sv!==null&&b&&d&&st.t&&nm.length>1&&tl.length>=10,go=$('#go');
  go.setAttribute('aria-disabled',ok?'false':'true');
  if(ok)go.href=wa(`Olá! Quero agendar na Stallone:\n• ${S[st.sv][0]}\n• Barbeiro: ${b.n}\n• ${WDN[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)} às ${st.t}\n• Nome: ${nm}\n• WhatsApp: ${$('#tl').value.trim()}`);else go.removeAttribute('href');
